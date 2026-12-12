@@ -10,7 +10,7 @@ config.font = wezterm.font_with_fallback({
 	"JetBrains Mono",
 	"Hack Nerd Font",
 })
-config.font_size = 12.0
+config.font_size = 11.0
 config.line_height = 1.05
 
 -- Window

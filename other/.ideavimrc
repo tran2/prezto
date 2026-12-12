@@ -136,7 +136,7 @@ map <leader>fs <Action>(GoToSymbol)
 map <leader>sg <Action>(FindInPath)
 map <leader>sr <Action>(ReplaceInPath)
 map <silent> <Leader>sw viw:action FindInPath<CR><Esc>
-nnoremap <leader><leader> mZ :action FindUsages<CR>
+nnoremap <leader>gu :action FindUsages<CR>
 
 
 " Refactor (Code Action)
