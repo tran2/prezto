@@ -78,6 +78,15 @@ if [[ "$OSTYPE" == "linux-gnu"* ]]; then
     echo "install ripgrep, ag, fzf, xsel"
     sudo apt install ripgrep silversearcher-ag xsel -y
     already_installed fzf || sudo apt install fzf -y
+
+    echo "installing difftastic (needs cargo/rust via rustup for latest version)"
+    if [ ! -d "$HOME/.cargo" ] && [ ! -d "$HOME/.rustup" ]; then
+      curl -sSf https://sh.rustup.rs | sh -s -- -y
+    fi
+    # make sure cargo's bin dir is on PATH for the current install
+    [ -f "$HOME/.cargo/env" ] && source "$HOME/.cargo/env"
+    export PATH="$HOME/.cargo/bin:$PATH"
+    already_installed difft || cargo install difftastic
   elif [ "$os" = "Fedora Linux" ] || [ "$os" = "Fedora" ]; then
     echo "installing for Fedora"
     echo "attempting to install python and neovim"
